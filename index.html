@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Touch Block 7 Detik</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: #0a0a0f;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 420px;
+            width: 100%;
+            background: #141420;
+            border: 1px solid #1e1e30;
+            border-radius: 24px;
+            padding: 28px 24px 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: #ff9f1c;
+        }
+
+        .logo h1 {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff9f1c, #ff6a00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sub {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 24px;
+        }
+
+        .sub span {
+            color: #ff9f1c;
+            font-weight: 700;
+        }
+
+        /* ── STATUS CARD ── */
+        .status-card {
+            background: #0a0a0f;
+            border: 1px solid #1a1a2a;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .status-card .label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .status-card .value {
+            font-size: 24px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .status-card .value.active {
+            color: #ff4d4d;
+            animation: blink 0.5s infinite alternate;
+        }
+
+        .status-card .value.inactive {
+            color: #4caf50;
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* ── BUTTON ── */
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-block {
+            background: linear-gradient(135deg, #ff9f1c, #ff6a00);
+            color: #0a0a0a;
+        }
+
+        .btn-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(255, 159, 28, 0.3);
+        }
+
+        .btn-block:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-stop {
+            background: rgba(255, 77, 109, 0.1);
+            color: #ff4d6d;
+            border: 1px solid rgba(255, 77, 109, 0.2);
+            margin-top: 10px;
+        }
+
+        .btn-stop:hover {
+            background: rgba(255, 77, 109, 0.2);
+        }
+
+        /* ── LOG ── */
+        .log-area {
+            background: #0a0a0f;
+            border: 1px solid #1a1a2a;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-top: 16px;
+            max-height: 100px;
+            overflow-y: auto;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: #888;
+        }
+
+        .log-area .log-entry {
+            padding: 2px 0;
+            border-bottom: 1px solid #111;
+        }
+
+        .log-area .log-entry .time {
+            color: #444;
+        }
+
+        .log-area .log-entry .msg-success {
+            color: #4caf50;
+        }
+
+        .log-area .log-entry .msg-error {
+            color: #ff4d6d;
+        }
+
+        .log-area .log-entry .msg-info {
+            color: #ff9f1c;
+        }
+
+        .log-area::-webkit-scrollbar {
+            width: 3px;
+        }
+        .log-area::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        .log-area::-webkit-scrollbar-thumb {
+            background: #ff9f1c;
+            border-radius: 10px;
+        }
+
+        .timer-display {
+            font-size: 48px;
+            font-weight: 900;
+            color: #ff9f1c;
+            margin-top: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-display .unit {
+            font-size: 16px;
+            color: #666;
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- LOGO -->
+        <div class="logo">
+            <i class="fas fa-hand-paper"></i>
+            <h1>Touch Block</h1>
+        </div>
+        <div class="sub">
+            <span>7 Detik</span> — Auto Lepas Otomatis
+        </div>
+
+        <!-- STATUS -->
+        <div class="status-card">
+            <div class="label">Status Touch Block</div>
+            <div class="value inactive" id="statusValue">● OFF</div>
+            <div class="timer-display" id="timerDisplay">
+                7 <span class="unit">detik</span>
+            </div>
+        </div>
+
+        <!-- BUTTONS -->
+        <button class="btn btn-block" id="btnStart">
+            <i class="fas fa-hand-paper"></i> Kunci Layar 7 Detik
+        </button>
+        <button class="btn btn-stop" id="btnStop" style="display:none;">
+            <i class="fas fa-stop-circle"></i> Buka Sekarang
+        </button>
+
+        <!-- LOG -->
+        <div class="log-area" id="logArea">
+            <div class="log-entry">
+                <span class="time">[System]</span>
+                <span class="msg-info">Siap — 7 detik auto lepas</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ──────────────────────────────────────────────────────────────
+        //  TOUCH BLOCK 7 DETIK AUTO LEPAS
+        // ──────────────────────────────────────────────────────────────
+
+        let touchActive = false;
+        let touchTimer = null;
+        let countdownInterval = null;
+
+        const statusValue = document.getElementById('statusValue');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const btnStart = document.getElementById('btnStart');
+        const btnStop = document.getElementById('btnStop');
+        const logArea = document.getElementById('logArea');
+
+        const DURATION = 7; // 7 DETIK
+
+        function addLog(message, type = 'info') {
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            const time = new Date().toLocaleTimeString('id-ID');
+            const msgClass = type === 'success' ? 'msg-success' :
+                           type === 'error' ? 'msg-error' : 'msg-info';
+            entry.innerHTML = `
+                <span class="time">[${time}]</span>
+                <span class="${msgClass}">${message}</span>
+            `;
+            logArea.appendChild(entry);
+            logArea.scrollTop = logArea.scrollHeight;
+            if (logArea.children.length > 50) {
+                logArea.removeChild(logArea.firstChild);
+            }
+        }
+
+        function showOverlay(duration) {
+            const overlay = document.createElement('div');
+            overlay.id = 'touchBlockOverlay';
+            overlay.style.cssText = `
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                background: rgba(0, 0, 0, 0.85);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                backdrop-filter: blur(12px);
+                animation: fadeIn 0.3s ease;
+                user-select: none;
+                -webkit-user-select: none;
+                touch-action: none;
+            `;
+            overlay.innerHTML = `
+                <div style="font-size:80px;margin-bottom:16px;animation:pulse 1s infinite alternate;">🖐️</div>
+                <div style="font-size:28px;font-weight:800;color:#ff9f1c;">LAYAR TERKUNCI</div>
+                <div style="font-size:14px;color:#888;margin-top:8px;">Jangan panik! 7 detik lagi normal</div>
+                <div style="margin-top:20px;width:200px;height:6px;background:#1a1a2a;border-radius:4px;overflow:hidden;">
+                    <div id="progressBar" style="width:100%;height:100%;background:linear-gradient(90deg,#ff9f1c,#ff6a00);border-radius:4px;transition:width 0.1s linear;"></div>
+                </div>
+                <div style="margin-top:16px;font-size:48px;font-weight:900;color:#ff9f1c;font-variant-numeric:tabular-nums;" id="countdownDisplay">${duration}</div>
+                <div style="font-size:12px;color:#444;">(Otomatis lepas dalam ${duration} detik)</div>
+            `;
+
+            // Tambah keyframe
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: scale(0.95); }
+                    to { opacity: 1; transform: scale(1); }
+                }
+                @keyframes pulse {
+                    0% { transform: scale(0.9); opacity: 0.5; }
+                    100% { transform: scale(1.1); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+
+            document.body.appendChild(overlay);
+        }
+
+        function removeOverlay() {
+            const overlay = document.getElementById('touchBlockOverlay');
+            if (overlay) {
+                overlay.style.transition = 'opacity 0.3s';
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    if (overlay.parentNode) overlay.remove();
+                }, 300);
+            }
+        }
+
+        function startTouchBlock() {
+            if (touchActive) {
+                addLog('⚠️ Touch Block sudah aktif!', 'error');
+                return;
+            }
+
+            touchActive = true;
+            btnStart.disabled = true;
+            btnStart.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Aktif...';
+            btnStop.style.display = 'flex';
+
+            statusValue.textContent = '● AKTIF (7s)';
+            statusValue.className = 'value active';
+            timerDisplay.innerHTML = `7 <span class="unit">detik</span>`;
+
+            addLog('🖐️ Touch Block diaktifkan — 7 detik auto lepas', 'success');
+
+            // ── TAMPILKAN OVERLAY ──
+            showOverlay(DURATION);
+
+            // ── COUNTDOWN ──
+            let remaining = DURATION;
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            const progressBar = document.getElementById('progressBar');
+
+            countdownInterval = setInterval(() => {
+                remaining--;
+                if (countdownDisplay) {
+                    countdownDisplay.textContent = remaining;
+                }
+                if (progressBar) {
+                    progressBar.style.width = (remaining / DURATION * 100) + '%';
+                }
+
+                // Update timer display di main
+                timerDisplay.innerHTML = `${remaining} <span class="unit">detik</span>`;
+
+                if (remaining <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownInterval = null;
+                    // AUTO LEPAS!
+                    stopTouchBlock(true);
+                }
+            }, 1000);
+
+            btnStart.innerHTML = '<i class="fas fa-hand-paper"></i> Kunci Layar 7 Detik';
+        }
+
+        function stopTouchBlock(auto = false) {
+            if (!touchActive) {
+                addLog('⚠️ Touch Block tidak aktif', 'error');
+                return;
+            }
+
+            touchActive = false;
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+
+            btnStart.disabled = false;
+            btnStop.style.display = 'none';
+
+            statusValue.textContent = '● OFF';
+            statusValue.className = 'value inactive';
+            timerDisplay.innerHTML = `7 <span class="unit">detik</span>`;
+
+            // ── HAPUS OVERLAY ──
+            removeOverlay();
+
+            if (auto) {
+                addLog('⏰ Touch Block berakhir otomatis! (7 detik)', 'success');
+            } else {
+                addLog('🛑 Touch Block dihentikan manual!', 'success');
+            }
+        }
+
+        // ── EVENT LISTENERS ──
+        btnStart.addEventListener('click', startTouchBlock);
+        btnStop.addEventListener('click', () => stopTouchBlock(false));
+
+        // ── LOG AWAL ──
+        addLog('🔥 Touch Block 7 Detik siap!', 'info');
+        addLog('💡 Klik tombol untuk mengunci layar 7 detik', 'info');
+
+        // ── EXPOSE KE GLOBAL ──
+        window.startTouchBlock = startTouchBlock;
+        window.stopTouchBlock = stopTouchBlock;
+
+        console.log('🖐️ Touch Block 7 Detik Loaded!');
+        console.log('   startTouchBlock() - kunci 7 detik');
+        console.log('   stopTouchBlock() - buka sekarang');
+    </script>
+
+</body>
+</html>
